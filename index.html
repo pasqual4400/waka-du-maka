@@ -181,6 +181,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes pop{0%{transform:translateX(-50%) scale(.85)}100%{transform:translateX(-50%) scale(1)}}@keyframes drop{0%{transform:translateX(-50%) translateY(-14px) scale(.92)}100%{transform:translateX(-50%)}}
 @media (max-width:600px){#mission{bottom:calc(var(--safeB) + 4px)}#toast{bottom:calc(var(--safeB) + 30px);font-size:14px}}
 .gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}.gifts div{border:2px solid rgba(246,194,28,.45);border-radius:12px;padding:8px 2px;text-align:center;background:rgba(0,0,0,.22);font-weight:800;font-size:12px}.gifts div b{display:block;font:22px/1.1 'Lilita One',sans-serif;color:var(--gold)}.gifts .done{opacity:.5}.gifts .cur{border-color:#fff;background:rgba(246,194,28,.28);animation:pulse .8s infinite alternate}.gifts div:last-child{grid-column:span 2;background:linear-gradient(180deg,rgba(246,194,28,.35),rgba(208,134,12,.3))}
+#tuto{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+#tuto svg{width:min(200px,46vw);height:auto}#tuto[data-dir=L] svg{transform:rotate(180deg)}#tuto[data-dir=U] svg{transform:rotate(-90deg)}#tuto[data-dir=D] svg{transform:rotate(90deg)}
+#tuto .fing{animation:swipe 1s ease-in-out infinite}@keyframes swipe{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{transform:translateX(110px);opacity:1}100%{transform:translateX(120px);opacity:0}}
+#tuto b{font:clamp(20px,5.4vw,30px)/1.1 'Lilita One',sans-serif;color:#fff;text-shadow:0 3px 0 #5a3418,0 0 12px rgba(0,0,0,.6);text-align:center;max-width:86vw}
+@media (prefers-reduced-motion:reduce){#tuto .fing{animation:none}}
 i.coin.fly{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:none;opacity:0;z-index:3;will-change:transform}
 .pill.bump{animation:bump .25s ease-out}#mult.bump{animation:bumpm .4s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{40%{transform:scale(1.08)}}@keyframes bumpm{0%{transform:rotate(-4deg) scale(1.6)}100%{transform:rotate(-4deg) scale(1)}}
@@ -211,8 +216,9 @@ i.coin.fly{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:non
 @media (min-width:900px){#menu{align-items:center}.menuCol{margin:auto 6vw auto auto}}
 .logo{width:100%;max-width:400px;margin:0 auto -6px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .tagl{text-align:center;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.6);margin:0 0 6px}
-.mstats{display:flex;justify-content:center;gap:14px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.mstats{display:flex;justify-content:center;gap:14px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.6);width:max-content;margin:6px auto 0;padding:5px 14px;border-radius:999px;background:rgba(8,22,14,.62);border:1px solid rgba(246,194,28,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mstats b{color:var(--gold)}
+.mword{width:max-content;margin:5px auto 0;padding:3px 10px 3px 12px;border-radius:999px;background:rgba(8,22,14,.62);border:1px solid rgba(246,194,28,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-weight:900;font-size:13px;text-shadow:0 2px 0 rgba(0,0,0,.6)}.mword:empty{display:none}.mword b{display:inline-grid;place-items:center;width:22px;height:22px;margin:0 2px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(246,194,28,.5);color:rgba(255,255,255,.45);font:14px 'Lilita One',sans-serif}.mword b.on{background:radial-gradient(circle at 40% 35%,#ffb04a,#e2400c);color:#fff;border-color:#ffd04a}
 .chars{margin:8px 0 0}.charRow{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}.charRow::-webkit-scrollbar{display:none}
 .charRow button{flex:1 1 0;min-width:0;min-height:40px;padding:0 4px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(8,40,26,.75);color:#fff;font:clamp(13px,3.4vw,15px) 'Lilita One',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .charRow button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2208;border-color:#fff3b0}
@@ -299,6 +305,7 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
 </div>
 <div id="count"></div>
 <button id="skip" class="hide" data-i="skip">Passer</button>
+<div id="tuto" class="hide"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 60h120" stroke="rgba(255,255,255,.55)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><path d="M150 36l30 24-30 24z" fill="#f6c21c" stroke="#5a3418" stroke-width="4" stroke-linejoin="round"/><g class="fing"><circle cx="40" cy="60" r="20" fill="rgba(255,255,255,.35)"/><circle cx="40" cy="60" r="11" fill="#fff" stroke="#5a3418" stroke-width="3"/></g></svg><b id="tutoT"></b></div>
 <div id="toast"></div><div id="banner"></div><div id="float"></div>
 <div id="fps" class="hide"></div>
 
@@ -327,6 +334,7 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
     </svg>
     <p class="tagl" data-i="tagline"></p>
     <div class="mstats"><span><span data-i="bank"></span> : <b id="mBank">0</b></span><span><span data-i="best"></span> : <b id="mBest">0</b></span></div>
+    <div class="mword" id="mWord"></div>
     <div class="chars"><div class="charRow" id="charRow" role="radiogroup"></div><p class="charDesc" id="charDesc"></p></div>
     <button class="btn pri" id="bPlay"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#d3192b"/></svg><span data-i="play"></span></button>
     <button class="btn red full" id="bFull"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13V8.5M10 3h4"/></svg><span data-i="bFull"></span></button>
