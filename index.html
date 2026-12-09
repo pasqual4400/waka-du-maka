@@ -161,7 +161,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:440px){.bar3{gap:3px}.pill{gap:3px;padding:0 5px 0 3px}.ic{width:19px;height:19px}.ic.star{font-size:14px}.ic.pin{background-size:16px}.coin{width:22px;height:22px;flex:none}.pill .sep{margin:0 1px}.pill b{font-size:clamp(13px,3.9vw,17px)}}
 @media (max-width:600px){.pill.clk{position:absolute;left:calc(-74px + 2px);top:52px;height:30px;flex:none;width:auto;padding:0 10px 0 4px;border-radius:10px}.pill.clk .ic{width:20px;height:20px}.pill.clk small{display:none}.pill.clk b{font-size:17px}}
 @media (max-width:600px){#mission{top:auto;bottom:calc(var(--safeB) + 4px);left:50%;transform:translateX(-50%);max-width:70vw;text-align:center}}
-#pw{position:absolute;left:var(--safeL);bottom:calc(var(--safeB) + 30px);display:grid;gap:6px}
+#pw{position:absolute;left:var(--safeL);bottom:calc(var(--safeB) + 124px);display:grid;gap:6px} /* au-dessus des messages du bas (jusqu'à 3 lignes) */
 .pu{background:rgba(13,59,42,.85);border:2px solid var(--gold);border-radius:12px;padding:5px 10px;font-weight:800;font-size:13px;width:170px}
 .pu i{display:block;height:5px;border-radius:3px;background:var(--gold);margin-top:3px}
 .pu.danger{border-color:#e0402a;background:rgba(90,16,10,.88)}.pu.danger i{background:#ff6a4a}
@@ -179,7 +179,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #toast.on,#banner.on{opacity:1;transform:translateX(-50%)}
 #toast.on{animation:pop .28s ease-out}#banner.on{animation:drop .32s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{0%{transform:translateX(-50%) scale(.85)}100%{transform:translateX(-50%) scale(1)}}@keyframes drop{0%{transform:translateX(-50%) translateY(-14px) scale(.92)}100%{transform:translateX(-50%)}}
-@media (max-width:600px){#mission{bottom:calc(var(--safeB) + 4px)}#toast{bottom:calc(var(--safeB) + 30px);font-size:14px}}
+@media (max-width:600px){#mission{bottom:calc(var(--safeB) + 4px)}#pw{bottom:calc(var(--safeB) + 150px)}#toast{bottom:calc(var(--safeB) + 30px);font-size:14px}}
 .gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}.gifts div{border:2px solid rgba(246,194,28,.45);border-radius:12px;padding:8px 2px;text-align:center;background:rgba(0,0,0,.22);font-weight:800;font-size:12px}.gifts div b{display:block;font:22px/1.1 'Lilita One',sans-serif;color:var(--gold)}.gifts .done{opacity:.5}.gifts .cur{border-color:#fff;background:rgba(246,194,28,.28);animation:pulse .8s infinite alternate}.gifts div:last-child{grid-column:span 2;background:linear-gradient(180deg,rgba(246,194,28,.35),rgba(208,134,12,.3))}
 #tuto{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 #tuto svg{width:min(200px,46vw);height:auto}#tuto[data-dir=L] svg{transform:rotate(180deg)}#tuto[data-dir=U] svg{transform:rotate(-90deg)}#tuto[data-dir=D] svg{transform:rotate(90deg)}
@@ -216,6 +216,7 @@ i.coin.fly{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:non
 @media (min-width:900px){#menu{align-items:center}.menuCol{margin:auto 6vw auto auto}}
 .logo{width:100%;max-width:400px;margin:0 auto -6px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .tagl{text-align:center;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.6);margin:0 0 6px}
+.recbar{position:relative;height:22px;margin:-2px 6px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(246,194,28,.35);overflow:hidden}.recbar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#e2400c,#f6c21c);transition:width 1.1s cubic-bezier(.2,.8,.2,1) .25s}.recbar span{position:relative;display:block;text-align:center;font-weight:900;font-size:12.5px;line-height:22px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
 #score.rec{color:#ffd04a;text-shadow:0 0 10px rgba(255,190,40,.8)}
 .mstats{display:flex;justify-content:center;gap:14px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.6);width:max-content;margin:6px auto 0;padding:5px 14px;border-radius:999px;background:rgba(8,22,14,.62);border:1px solid rgba(246,194,28,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mstats b{color:var(--gold)}
@@ -406,7 +407,7 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
 
 <div id="over" class="ov dim hide"><div class="panel"><h2 id="oTitle"></h2><p id="oText"></p>
   <div class="stats"><div><b id="oS">0</b><span data-i="score"></span></div><div><b id="oD">0</b><span data-i="dist"></span></div><div><b id="oC">0</b><span data-i="coins"></span></div><div><b id="oT">0</b><span data-i="time"></span></div></div>
-  <p class="rec" id="oR"></p><ul class="mdone" id="oM"></ul>
+  <p class="rec" id="oR"></p><div class="recbar hide" id="oRB"><i></i><span></span></div><ul class="mdone" id="oM"></ul>
   <button class="btn red" id="revive"></button>
   <button class="btn pri" id="again" data-i="again"></button><button class="btn" id="toMenu" data-i="quit"></button></div></div>
 
