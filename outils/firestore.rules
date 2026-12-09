@@ -1,0 +1,33 @@
+rules_version = '2';
+// Règles de sécurité du classement commun de La Waka du Maka'a (Cloud Firestore).
+// À coller dans la console Firebase : Firestore Database > Règles > Publier.
+// - Tout le monde peut lire le classement.
+// - Chaque joueur (compte anonyme) ne peut écrire que son propre document times/<son uid>.
+// - Le document est vérifié : pseudo de 1 à 18 caractères, parcours connus, chronos entre 10 s et 10 h.
+// - Rien d'autre n'est lisible ni modifiable.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function okE(b, k) {
+      return !(k in b) || (
+        b[k] is map && b[k].keys().hasOnly(['t', 'c', 'at'])
+        && b[k].t is number && b[k].t >= 10 && b[k].t <= 36000
+        && (!('c' in b[k]) || (b[k].c is string && b[k].c.size() <= 12))
+        && (!('at' in b[k]) || (b[k].at is string && b[k].at.size() <= 12)));
+    }
+    function okDoc(d) {
+      return d.keys().hasOnly(['n', 'b'])
+        && d.n is string && d.n.size() >= 1 && d.n.size() <= 18
+        && d.b is map && d.b.keys().hasOnly(['full', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
+        && okE(d.b, 'full') && okE(d.b, '1') && okE(d.b, '2') && okE(d.b, '3') && okE(d.b, '4') && okE(d.b, '5')
+        && okE(d.b, '6') && okE(d.b, '7') && okE(d.b, '8') && okE(d.b, '9') && okE(d.b, '10');
+    }
+    match /times/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid && okDoc(request.resource.data);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
