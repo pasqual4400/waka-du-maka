@@ -290,7 +290,7 @@ Demandée le 9 décembre 2026 pour les joueurs qui n'ont pas Claude. `node outil
 - les polices Lilita One et Nunito (licence OFL) sont embarquées : le jeu ne fait plus aucune requête réseau ;
 - `LISEZ-MOI.txt` explique le lancement par double-clic et le dépôt sur itch.io, Netlify Drop ou GitHub Pages.
 
-**Mise en ligne (9 décembre 2026) :** le dossier est publié sur GitHub Pages, dans le dépôt public du commanditaire (branche `gh-pages`, adresse dans `outils/site.json`). Pour mettre à jour : relancer le script, copier `dist/La-Waka-du-Makaa/` dans le dépôt, pousser `main` et `gh-pages`.
+**Mise en ligne (9 décembre 2026) :** le dossier est publié sur GitHub Pages, dans le dépôt public du commanditaire (branche `gh-pages`, adresse dans `outils/site.json`). Pour mettre à jour : relancer le script, copier `dist/La-Waka-du-Makaa/` dans le dépôt, pousser `main` et `gh-pages`. Le projet complet (code, modèles, outils de construction) est sauvegardé dans la branche `source` du même dépôt : c'est la seule copie des outils de `outils/`, qui ne sont pas dans l'artefact.
 
 **Aperçu de partage :** balises Open Graph et Twitter (titre, description, image 1200×630 `apercu.jpg` rendue depuis le jeu), icônes 48, 180 et 512 px. L'adresse du site vient de `outils/site.json`.
 
