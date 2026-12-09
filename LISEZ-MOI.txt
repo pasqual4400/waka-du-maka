@@ -1,0 +1,38 @@
+LA WAKA DU MAKA'A : version autonome (PC et web)
+================================================
+
+JOUER SUR PC (Windows, Mac ou Linux)
+1. Décompressez le fichier ZIP (clic droit > Extraire tout).
+2. Ouvrez le dossier « La-Waka-du-Makaa ».
+3. Double-cliquez sur « index.html ». Le jeu s'ouvre dans votre navigateur.
+   Navigateurs conseillés : Chrome, Edge ou Firefox, à jour.
+Aucune installation, aucun compte, aucune connexion Internet n'est nécessaire.
+
+Commandes au clavier
+- Gauche / droite : flèches, ou Q et D (A et D en clavier QWERTY)
+- Sauter : flèche haut, Z (W en QWERTY) ou Espace
+- Glisser : flèche bas ou S
+- Bonus : E
+- Pause : P ou Échap
+Sur écran tactile : glissez du doigt vers la gauche, la droite, le haut ou le bas.
+
+Sauvegarde : la progression, les pièces et les chronos sont gardés dans le
+navigateur de l'ordinateur. Un autre navigateur ou un autre PC repart de zéro.
+Le classement partagé entre joueurs ne fonctionne que dans la version Claude ;
+ici, le classement est celui de l'appareil.
+
+METTRE LE JEU EN LIGNE (lien à envoyer aux joueurs)
+Le dossier « La-Waka-du-Makaa » est un site complet : il suffit de le déposer
+chez un hébergeur de pages statiques. Trois possibilités gratuites :
+
+- itch.io (plateforme de jeux) : créez un projet, type « HTML », envoyez le
+  ZIP, cochez « This file will be played in the browser ». Les joueurs jouent
+  depuis la page du jeu, sans compte.
+- Netlify Drop (app.netlify.com/drop) : glissez le dossier « La-Waka-du-Makaa »
+  dans la page. Vous obtenez une adresse en .netlify.app.
+- GitHub Pages : créez un dépôt, envoyez le contenu du dossier, puis activez
+  Pages dans Settings > Pages (branche main, dossier racine).
+
+Contenu : code du jeu et Three.js (licence MIT) regroupés dans js/jeu.js,
+modèles 3D et textures dans js/modeles.js, photos de Bagofit Sun City dans
+assets/, polices Lilita One et Nunito (SIL Open Font License) dans index.html.
