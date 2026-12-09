@@ -18,8 +18,9 @@ Sur écran tactile : glissez du doigt vers la gauche, la droite, le haut ou le b
 
 Sauvegarde : la progression, les pièces et les chronos sont gardés dans le
 navigateur de l'ordinateur. Un autre navigateur ou un autre PC repart de zéro.
-Le classement partagé entre joueurs ne fonctionne que dans la version Claude ;
-ici, le classement est celui de l'appareil.
+Classement : avec une connexion Internet, vos meilleurs chronos rejoignent le
+classement commun à tous les joueurs (sous votre pseudo). Sans connexion, seul
+le classement de l'appareil est affiché.
 
 METTRE LE JEU EN LIGNE (lien à envoyer aux joueurs)
 Le dossier « La-Waka-du-Makaa » est un site complet : il suffit de le déposer
