@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icone-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
 <link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La Waka du Maka’a">
 <meta property="og:locale" content="fr_FR">
@@ -418,6 +419,7 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
   <div class="lbl" data-i="sSfx"></div><div class="segc" id="setSfx"></div>
   <div class="lbl" data-i="sShake"></div><div class="segc" id="setShake"></div>
   <div class="lbl" data-i="sFps"></div><div class="segc" id="setFps"></div>
+  <div id="instRow" class="hide"><div class="lbl" data-i="sInstall"></div><p style="font-size:13px;opacity:.8;margin:0 0 6px" data-i="installNote"></p><button class="btn pri" id="bInstall" data-i="installBtn"></button></div>
   <button class="btn" id="bReset" data-i="sReset"></button></div></div>
 
 <div id="gift" class="ov dim hide"><div class="panel"><h2 data-i="giftT"></h2><p data-i="giftP" style="font-size:14px"></p><div class="gifts" id="giftRow"></div><button class="btn pri" id="giftBtn"></button></div></div>
@@ -441,7 +443,8 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
   <div class="cardF" id="dT" style="font-size:14px"></div><ul class="mdone" id="dM"></ul>
   <button class="btn pri" id="next" data-i="next"></button><button class="btn" id="dMap" data-i="toMap"></button><button class="btn" id="dMenu" data-i="quit"></button></div></div>
 
-<script src="js/modeles.js"></script>
-<script src="js/jeu.js"></script>
+<script src="js/modeles.js?v=9964986821"></script>
+<script src="js/jeu.js?v=f1ac037b6b"></script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

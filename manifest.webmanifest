@@ -1,0 +1,24 @@
+{
+ "name": "La Waka du Maka’a",
+ "short_name": "Waka du Maka’a",
+ "lang": "fr",
+ "description": "Jeu de course en 3D gratuit dans l’Est-Cameroun : de Bagofit à Yokadouma, cinq coureurs en tenue traditionnelle, chronos et classement. Dans le navigateur, sur PC et mobile.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0d3b2a",
+ "theme_color": "#0d3b2a",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
