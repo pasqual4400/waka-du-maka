@@ -294,7 +294,10 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
 .stats b{display:block;font:clamp(15px,4.4vw,21px)/1.1 'Lilita One',sans-serif;color:var(--gold);white-space:nowrap}
 .rec{color:var(--gold);font:20px 'Lilita One',sans-serif;text-align:center;margin:4px 0}
 .mdone{list-style:none;padding:0;margin:6px 0;font-weight:800;color:var(--gold2)}
-#load{align-items:center;justify-content:center;background:var(--g);flex-direction:column;gap:10px;font:22px 'Lilita One',sans-serif;color:var(--gold)}
+#load{align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#1d6b48,var(--g) 70%);flex-direction:column;gap:12px;font:20px 'Lilita One',sans-serif;color:var(--gold);text-align:center;padding:24px}
+.ldT{font:64px/0.95 'Lilita One',sans-serif;color:#ffd04a;text-shadow:0 5px 0 #6a3a10,0 10px 22px rgba(0,0,0,.45);margin-bottom:14px}.ldT small{display:block;font-size:34px;color:#fff;text-shadow:0 3px 0 #6a3a10}
+.ldBar{width:min(300px,76vw);height:12px;border-radius:999px;background:rgba(0,0,0,.35);border:1.5px solid rgba(246,194,28,.45);overflow:hidden}.ldBar i{display:block;height:100%;width:4%;border-radius:999px;background:linear-gradient(90deg,#e2400c,#f6c21c);transition:width .35s ease}
+.ldTip{max-width:340px;min-height:3.2em;margin:10px 0 0;font:700 14px/1.4 'Nunito',system-ui,sans-serif;color:#e8f2ea;opacity:.92;transition:opacity .3s}
 @media (prefers-reduced-motion:reduce){#bonus{animation:none}#float.on{animation:none}}
 </style>
 </head>
@@ -328,7 +331,7 @@ table.times tr.me td{color:var(--gold)}table.times td.nm{max-width:9em;overflow:
 <div id="toast"></div><div id="banner"></div><div id="float"></div>
 <div id="fps" class="hide"></div>
 
-<div id="load" class="ov"><span data-i="loading">Préparation de la route…</span></div>
+<div id="load" class="ov"><div class="ldT">La Waka<small>du Maka’a</small></div><div class="ldBar"><i id="ldI"></i></div><span data-i="loading">Préparation de la route…</span><p class="ldTip" id="ldTip"></p></div>
 
 <div id="menu" class="ov hide">
   <div class="menuCol">
